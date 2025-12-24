@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Begum ❤️</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --light-pink: #ffb3c1;
+            --dark-bg: #0a0a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.5s ease-in-out, transform 1.2s ease-in-out;
+            padding: 20px;
+        }
+
+        .active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes heartFloat { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; } }
+        @keyframes borderPulse { 0% { box-shadow: 0 0 10px var(--pink); } 50% { box-shadow: 0 0 25px var(--pink); } 100% { box-shadow: 0 0 10px var(--pink); } }
+
+        .fade-in-text { animation: fadeIn 2s ease forwards; opacity: 0; }
+        .delay-1 { animation-delay: 1.5s; }
+
+        /* Fireworks and Backgrounds */
+        #fireworks-canvas { position: absolute; top: 0; left: 0; z-index: -1; }
+        .romantic-bg { background: linear-gradient(to bottom, #ffe5ec, #ffb3c1); color: #d00000; }
+
+        /* Image Styling */
+        .image-container {
+            position: relative;
+            width: 80%;
+            max-width: 500px;
+            margin-bottom: 20px;
+            border: 5px solid white;
+            border-radius: 15px;
+            overflow: hidden;
+            animation: borderPulse 2s infinite ease-in-out;
+        }
+
+        .image-container img { width: 100%; display: block; }
+        
+        .heart-icon { position: absolute; color: red; font-size: 20px; pointer-events: none; }
+
+        .btn-next {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 10px; }
+        p { font-size: 1.5rem; }
+        .hor-pic{
+            
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="screen active" id="s1" onclick="nextScreen(2)">
+        <h1 class="fade-in-text">Hello Begum</h1>
+        <p class="fade-in-text delay-1">Kesi hain aap?</p>
+    </div>
+
+    <div class="screen" id="s2" onclick="nextScreen(3)">
+        <h1 class="fade-in-text">Me to thik hi hu</h1>
+        <p class="fade-in-text delay-1">AAP JO HAIN MERE SATH...</p>
+    </div>
+
+    <div class="screen" id="s3" onclick="nextScreen(4)">
+        <canvas id="fireworks-canvas"></canvas>
+        <h1 style="font-size: 4rem; text-shadow: 0 0 20px #fff;" class="fade-in-text">HAPPY NEW YEAR 2026</h1>
+    </div>
+
+    <div class="screen romantic-bg" id="s4" onclick="nextScreen(5)">
+        <div class="image-container">
+            <img src="img/7.jpeg" alt="Pic 1">
+        </div>
+        <h2 class="fade-in-text">Begum meri jaan !</h2>
+    </div>
+
+    <div class="screen romantic-bg" id="s5" onclick="nextScreen(6)">
+        <div class="image-container">
+            <img src="img/2.jpeg" alt="Pic 2">
+        </div>
+        <p class="fade-in-text" style="font-weight: bold; padding: 0 20px;">2024 ke baad 2025 bhi guzar gaya hai, magar in do saalo me aik chiz common rhi or woh hai aapse mera pyaar! Jo har roz badhta hi ja rha hai</p>
+    </div>
+
+    <div class="screen romantic-bg" id="s6" onclick="nextScreen(7)">
+        <div class="image-container">
+            <img src="img/3.jpeg" alt="Pic 3">
+        </div>
+        <p class="fade-in-text" style="font-weight: bold; padding: 0 20px;">I wish ke me apko gale laga kr keh skta magar IN SHA ALLAH aik din esa bhi ayega jis din me apko gale lagauga woh bhi subke samne...</p>
+    </div>
+
+    <div class="screen romantic-bg" id="s7" onclick="nextScreen(8)">
+        <div class="image-container">
+            <img src="img/4.jpeg" alt="Pic 4">
+        </div>
+        <p class="fade-in-text" style="font-weight: bold; padding: 0 20px;">2024 me jub apko pehli baar feelings batai thi , aaj bhi wesa hi piyar hai or jub dekhta hu tb tb pehli din jesi muhabbat hojati hai</p>
+    </div>
+
+    <div class="screen romantic-bg" id="s8" onclick="nextScreen(9)">
+        <div class="image-container">
+            <img src="img/1.jpeg" alt="Pic 5" class="hor-pic">
+        </div>
+        <p class="fade-in-text" style="font-weight: bold; padding: 0 20px;">Meri Allah se dua he ke aane wala saal hum dono ke liye khushia lekr aye or humara Rishta or nikaah kher kheriyat se hojaye..... Bolen Ameeeen!</p>
+    </div>
+
+    <div class="screen romantic-bg" id="s9" onclick="nextScreen(10)">
+        <h1 style="font-size: 5rem;">Ameen</h1>
+        <p>Esha ki Jaan</p>
+        <p>Esha ka Aaan</p>
+    </div>
+
+    <div class="screen romantic-bg" id="s10">
+        <div class="image-container">
+            <img src="img/5.jpeg" alt="Final Pic">
+        </div>
+        <h1 style="font-size: 2.5rem;" class="fade-in-text">I LOVE YOU AAN KI JAAN, MERI PRINCESS</h1>
+    </div>
+
+    <script>
+        let current = 1;
+
+        function nextScreen(num) {
+            const currentScreen = document.getElementById('s' + (num - 1));
+            const nextScreen = document.getElementById('s' + num);
+            
+            if(currentScreen) {
+                currentScreen.classList.remove('active');
+                currentScreen.style.transform = "scale(0.8) rotate(-5deg)";
+            }
+            
+            setTimeout(() => {
+                if(nextScreen) {
+                    nextScreen.classList.add('active');
+                    if(num === 3) startFireworks();
+                    if(num >= 4) createHearts();
+                }
+            }, 500);
+        }
+
+        // Fireworks Logic
+        function startFireworks() {
+            const canvas = document.getElementById('fireworks-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            function Particle(x, y, color) {
+                this.x = x; this.y = y; this.color = color;
+                this.velocity = { x: (Math.random() - 0.5) * 8, y: (Math.random() - 0.5) * 8 };
+                this.alpha = 1;
+                this.draw = () => {
+                    ctx.globalAlpha = this.alpha;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                };
+                this.update = () => {
+                    this.x += this.velocity.x;
+                    this.y += this.velocity.y;
+                    this.alpha -= 0.01;
+                };
+            }
+
+            let particles = [];
+            function animate() {
+                requestAnimationFrame(animate);
+                ctx.fillStyle = 'rgba(10, 10, 10, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                if (Math.random() < 0.1) {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height/2;
+                    for (let i = 0; i < 50; i++) particles.push(new Particle(x, y, `hsl(${Math.random() * 360}, 100%, 50%)`));
+                }
+                particles.forEach((p, i) => {
+                    if (p.alpha <= 0) particles.splice(i, 1);
+                    else { p.update(); p.draw(); }
+                });
+            }
+            animate();
+        }
+
+        // Romantic Floating Hearts
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart-icon';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                heart.style.animation = `heartFloat ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
